@@ -9,7 +9,7 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 1. [overview of *lsa*BGC-Pan](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/1.-overview-of-lsaBGC%E2%80%90Pan)
 2. [comparison of workflows: what's different about lsaBGC-Pan compared to lsaBGC-(Euk)Easy.py](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/2.-comparison-of-workflows:-what's-different-about-lsaBGC%E2%80%90Pan-compared-to-lsaBGC%E2%80%90(Euk)Easy.py)
 3. [installation guide](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/3.-installation-guide)
-4. [tutorial on GECCO based analysis of BGCs from *Cutibacterium avidum* and *Cutibacterium acnes*]()
+4. [tutorial on GECCO based analysis of BGCs from *Cutibacterium avidum* and *Cutibacterium acnes*](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/4.-tutorial-on-GECCO-based-analysis-of-BGCs-from-Cutibacterium-avidum-and-Cutibacterium-acnes)
 5. [tutorial on joint AntiSMASH & GECCO analysis of BGCs from *Streptomyces olivaceus*](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/5.-tutorial-on-joint-AntiSMASH-&-GECCO-analysis-of-BGCs-from-Streptomyces-olivaceus)
 6. [tutorial on AntiSMASH analysis of BGCs from *Aspergillus flavus*](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/6.-tutorial-on-AntiSMASH-analysis-of-BGCs-from-Aspergillus-flavus)
 7. [guide to parameter selections during mid-way break](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/7.-guide-to-parameter-selections-during-midway-break)
