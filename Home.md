@@ -1,7 +1,8 @@
 ## Welcome to the lsaBGC-Pan wiki!
 *lsa*BGC-Pan puts together some programs from the original suite (e.g. lsaBGC-Cluster, lsaBGC-See, lsaBGC-ComprehenSeeIve, and GSeeF) and some new programs (e.g. zol, lsaBGC-Reconcile [an updated version of lsaBGC-Divergence], and lsaBGC-Sociate). lsaBGC-Pan works on both bacterial and fungal genomes and can jointly process both antiSMASH and GECCO BGC predictions.
 In summary, lsaBGC-Pan is a newer and recommended workflow to the previously available lsaBGC-Easy.py and lsaBGC-EukEasy.py workflows. We plan to continue development of this workflow but maintain support for lsaBGC-Easy.py and lsaBGC-EukEasy.py.
-### Contents
+
+## Contents
 1. [overview of *lsa*BGC-Pan](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/1.-overview-of-lsaBGC%E2%80%90Pan)
 2. [comparison of workflows: what's different about lsaBGC-Pan compared to lsaBGC-(Euk)Easy.py](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/2.-comparison-of-workflows:-what's-different-about-lsaBGC%E2%80%90Pan-compared-to-lsaBGC%E2%80%90(Euk)Easy.py)
 3. [installation guide](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/3.-installation-guide)
