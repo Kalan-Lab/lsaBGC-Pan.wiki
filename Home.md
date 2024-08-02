@@ -7,11 +7,11 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 ### Contents
 
 1. [overview of *lsa*BGC-Pan](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/1.-overview-of-lsaBGC%E2%80%90Pan)
-2. comparison of workflows: what's different about lsaBGC-Pan compared to lsaBGC-(Euk)Easy.py
-3. installation guide
-4. tutorial on GECCO based analysis of BGCs from *Cutibacterium avidum* and *Cutibacterium acnes*
-5. tutorial on joint AntiSMASH & GECCO analysis of BGCs from *Streptomyces olivaceus*
-6. tutorial on AntiSMASH analysis of BGCs from *Aspergillus flavus*
+2. [comparison of workflows: what's different about lsaBGC-Pan compared to lsaBGC-(Euk)Easy.py]()
+3. [installation guide]()
+4. [tutorial on GECCO based analysis of BGCs from *Cutibacterium avidum* and *Cutibacterium acnes*]()
+5. [tutorial on joint AntiSMASH & GECCO analysis of BGCs from *Streptomyces olivaceus*]()
+6. [tutorial on AntiSMASH analysis of BGCs from *Aspergillus flavus*]()
 7. [guide to parameter selections during mid-way break](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/7.-guide-to-parameter-selections-during-midway-break)
 8. [explanation of final spreadsheet and visual reports](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/8.-explanation-of-final-spreadsheet-and-visual-reports)
-9. details on new modules: lsaBGC-Reconcile and lsaBGC-Sociate
+9. [details on new modules: lsaBGC-Reconcile and lsaBGC-Sociate]()
