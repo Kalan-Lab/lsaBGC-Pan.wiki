@@ -6,7 +6,7 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 
 ### Contents
 
-1. overview of *lsa*BGC-Pan
+1. (overview of *lsa*BGC-Pan)[https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/1.-overview-of-lsaBGC%E2%80%90Pan]
 2. comparison of workflows: what's different about lsaBGC-Pan compared to lsaBGC-(Euk)Easy.py
 3. installation guide
 4. tutorial on GECCO based analysis of BGCs from *Cutibacterium avidum* and *Cutibacterium acnes*
