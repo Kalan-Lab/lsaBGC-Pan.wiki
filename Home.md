@@ -13,6 +13,26 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 8. [explanation of final spreadsheet and visual reports](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/8.-explanation-of-final-spreadsheet-and-visual-reports)
 9. [details on new modules: lsaBGC-Reconcile and lsaBGC-Sociate](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/9.-details-on-new-modules:-lsaBGC%E2%80%90Reconcile-and-lsaBGC%E2%80%90Sociate)
 
+### Example Commands:
+
+Perform analysis using a directory of AntiSMASH results as input:
+
+```bash
+lsaBGC-Pan -a AntiSMASH_Results/ -o Pan_Results/ -c 10
+```
+
+Provide a directory of AntiSMASH results as input and incorporate GECCO BGC predictions as well:
+
+```bash
+lsaBGC-Pan -a AntiSMASH_Results/ -o Pan_Results/ -c 10 -rg
+```
+
+Provide a directory of genomes in FASTA format for GECCO-based BGC predictions and analysis (only works for bacteria): 
+
+```bash
+lsaBGC-Pan -g Directory_of_Genomes_in_FASTA/ -o Pan_Results/ -c 10
+```
+
 ## Usage
 
 ```
