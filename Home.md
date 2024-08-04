@@ -13,7 +13,7 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 8. [explanation of final spreadsheet and visual reports](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/8.-explanation-of-final-spreadsheet-and-visual-reports)
 9. [details on new modules: lsaBGC-Reconcile and lsaBGC-Sociate](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/9.-details-on-new-modules:-lsaBGC%E2%80%90Reconcile-and-lsaBGC%E2%80%90Sociate)
 
-### Example Commands:
+## Example Commands:
 
 Perform analysis using a directory of AntiSMASH results as input:
 
