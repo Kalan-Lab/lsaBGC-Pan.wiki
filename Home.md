@@ -36,14 +36,9 @@ lsaBGC-Pan -g Directory_of_Genomes_in_FASTA/ -o Pan_Results/ -c 10
 ## Usage
 
 ```
-usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES_DIRECTORY]
-                  -o OUTPUT_DIRECTORY [-f] [-k] [-rg] [-up] [-omc] [-ohq]
-                  [-hqp] [-cs CORE_PROPORTION] [-mcs MAX_CORE_GENES]
-                  [-pic POPULATION_IDENTITY_CUTOFF]
-                  [-mpf MANUAL_POPULATIONS_FILE] [-ci CLUSTER_INFLATION]
-                  [-cj CLUSTER_JACCARD] [-cr CLUSTER_SYNTENIC_CORRELATION]
-                  [-cc CLUSTER_CONTAINMENT] [-nb] [-zp ZOL_PARAMETERS] [-zhq]
-                  [-zl] [-ed EDGE_DISTANCE] [-hqr] [-py] [-c THREADS]
+usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...]] -o OUTPUT_DIRECTORY [-f] [-k] [-rg] [-up] [-omc] [-ohq] [-hqp] [-cs CORE_PROPORTION] [-mcs MAX_CORE_GENES]
+                  [-pic POPULATION_IDENTITY_CUTOFF] [-mpf MANUAL_POPULATIONS_FILE] [-ci CLUSTER_INFLATION] [-cj CLUSTER_JACCARD] [-cr CLUSTER_SYNTENIC_CORRELATION] [-cc CLUSTER_CONTAINMENT] [-nb]
+                  [-zp ZOL_PARAMETERS] [-zhq] [-zl] [-ed EDGE_DISTANCE] [-hqr] [-py] [-c THREADS]
 
        __              ___   _____  _____
       / /  ___ ___ _  / _ ) / ___/ / ___/
@@ -53,15 +48,15 @@ usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES_DIRECTORY]
     Program: lsaBGC-Pan
     Author: Rauf Salamzade
     Affiliation: Kalan Lab, UW Madison, Department of Medical Microbiology and Immunology
-        
+	
     QUICK DESCRIPTION:
     Workflow to run a pan-genome analysis of biosynthetic gene clusters for a single genus or species. 
     https://github.com/Kalan-Lab/lsaBGC-Pan/
-                
+		
     **********************************************************************************************************
-    NOTES & CONSIDERATIONS:     
+    NOTES & CONSIDERATIONS:	
 
-    * Check out the documentation at: https://github.com/Kalan-Lab/lsaBGC-Pan/wiki      
+    * Check out the documentation at: https://github.com/Kalan-Lab/lsaBGC-Pan/wiki 	
     * Either provide an antiSMASH results directory or a directory with genomes (not both!).
     * lsaBGC-Pan does not have all the  functionalities of the original lsaBGC suite to make things simpler 
       and more straightforward. In particular, lsaBGC-(Auto)Expansion, which helped with scalability is 
@@ -76,8 +71,8 @@ usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES_DIRECTORY]
       GECCO is not designed for fungal genomes. In addition, customized processing designed for bacterial 
       genomics is not performed and a more direct extraction of hierarchical orthogroups is applied.
     **********************************************************************************************************
-    OVERVIEW OF WORKFLOW STEPS: 
-        
+    OVERVIEW OF WORKFLOW STEPS:	
+	
     PART 1
     ----------------------------------------------------------------------------------------------------------
         - Step 1: Assess inputs provided
@@ -91,13 +86,13 @@ usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES_DIRECTORY]
         - Step 4: Infer populations (will do so at multiple "core AAI" cutoffs) [no checkpoint, always rerun].
         - Step 5: Run lsaBGC-Cluster.py to determine evolutionary GCFs (by default in testing mode unless 
                   --auto-cluster specified) [no checkpoint, always rerun].
-                
+		
     BREAK (optional - but recommended - can be skipped by issuing --no-break)
     ----------------------------------------------------------------------------------------------------------
         - Step 6a: Manually examine which parameters make the most sense for evolutionary clustering of GCFs. 
                    Restart the workflow after with parameters for gene cluster clustering adapted.
         - Step 6b: Manually assess how population designations structure along the species tree with different 
-                   core AAI cutoffs and, if desired, adjust population designations.                                                      
+                   core AAI cutoffs and, if desired, adjust population designations.							  
 
     PART 2
     ----------------------------------------------------------------------------------------------------------
@@ -108,19 +103,16 @@ usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES_DIRECTORY]
         - Step 11: Create consolidated report of zol, lsaBGC-MIBiGMapper, lsaBGC-Reconcile, and lsaBGC-Sociate 
                    results [no checkpoint, always rerun].
     **********************************************************************************************************
-        
+	
 
 options:
   -h, --help            show this help message and exit
   -a ANTISMASH_RESULTS_DIRECTORY, --antismash-results-directory ANTISMASH_RESULTS_DIRECTORY
                         A directory with subdirectories corresponding to antiSMASH results
                         per sample/genome [Optional].
-  -g GENOMES_DIRECTORY, --genomes-directory GENOMES_DIRECTORY
-                        A directory with additional genomes, e.g. those recently
-                        sequenced by the user, belonging to the taxa. Accepted formats
-                        include FASTA. Accepted suffices include: .fna, .fa, .fasta.
-                        Will run GECCO for
-                        BGC-predictions [Optional].
+  -g GENOMES [GENOMES ...], --genomes GENOMES [GENOMES ...]
+                        Paths to genomes or directories with genomes in FASTA format.
+                        Will run GECCO for BGC-predictions [Optional].
   -o OUTPUT_DIRECTORY, --output-directory OUTPUT_DIRECTORY
                         Parent output/workspace directory.
   -f, --fungal          Specify if input are from fungal genomes. Only possible
