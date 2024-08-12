@@ -38,7 +38,7 @@ lsaBGC-Pan -g Directory_of_Genomes_in_FASTA/ -o Pan_Results/ -c 10
 ```
 usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...]] -o OUTPUT_DIRECTORY [-f] [-k] [-rg] [-up] [-omc] [-ohq] [-hqp] [-cs CORE_PROPORTION] [-mcs MAX_CORE_GENES]
                   [-pic POPULATION_IDENTITY_CUTOFF] [-mpf MANUAL_POPULATIONS_FILE] [-ci CLUSTER_INFLATION] [-cj CLUSTER_JACCARD] [-cr CLUSTER_SYNTENIC_CORRELATION] [-cc CLUSTER_CONTAINMENT] [-nb]
-                  [-zp ZOL_PARAMETERS] [-zhq] [-zl] [-ed EDGE_DISTANCE] [-hqr] [-py] [-c THREADS]
+                  [-zp ZOL_PARAMETERS] [-zhq] [-zl] [-ed EDGE_DISTANCE] [-hqr] [-rsh] [-at ALIGNMENT_TIMEOUT] [-py] [-c THREADS]
 
        __              ___   _____  _____
       / /  ___ ___ _  / _ ) / ___/ / ___/
@@ -96,11 +96,12 @@ usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...
 
     PART 2
     ----------------------------------------------------------------------------------------------------------
-        - Step 7: Parallel running of zol (twice with and without the -ace option) per GCF.
+        - Step 7: Parallel running of zol and cgc per GCF.
         - Step 8: Parallel running of GSeeF, lsaBGC-See, and lsaBGC-ComprehenSeeIve per GCF.
         - Step 9: Parallel running of lsaBGC-MIBiGMapper.
-        - Step 10: Parallel running of lsaBGC-Reconcile and lsaBGC-Sociate.
-        - Step 11: Create consolidated report of zol, lsaBGC-MIBiGMapper, lsaBGC-Reconcile, and lsaBGC-Sociate 
+        - Step 10: Run lsaBGC-Reconcile.
+		- Step 11: Run lsaBGC-Sociate.
+        - Step 12: Create consolidated report of zol, lsaBGC-MIBiGMapper, lsaBGC-Reconcile, and lsaBGC-Sociate 
                    results [no checkpoint, always rerun].
     **********************************************************************************************************
 	
@@ -176,6 +177,15 @@ options:
                         parameter) and zol conservation computations [Default is 5000].
   -hqr, --high-quality-reconcile
                         Perform high-quality alignment for reconcile analysis.
+  -rsh, --report-sociate-hits
+                        Report signficant pyseer hits with 'notes' - usually
+                        indicate some general issue - should be examined with caution:
+                        https://pyseer.readthedocs.io/en/master/usage.html#notes-field.
+  -at ALIGNMENT_TIMEOUT, --alignment-timeout ALIGNMENT_TIMEOUT
+                        The timeout in seconds for constructing proteins alignments using
+                        MUSCLE during lsaBGC-Reconcile and lsaBGC-Sociate - to prevent long
+                        runs due to stragglers/abnormally large orthogroups [Default is
+                        1800 (30 minutes)].
   -py, --use-prodigal   Use prodigal instead of pyrodigal (only if genomes are provided - not
                         relevant if antiSMASH results provided).
   -c THREADS, --threads THREADS
