@@ -3,7 +3,7 @@
 In summary, lsaBGC-Pan is a newer and recommended workflow to the previously available lsaBGC-Easy.py and lsaBGC-EukEasy.py workflows. We plan to continue development of this workflow but maintain support for lsaBGC-Easy.py and lsaBGC-EukEasy.py.
 
 > [!IMPORTANT]
-> In comparison to other tools for defining GCFs, *lsa*BGC does not directly aim to bin together BGCs based on whether they make the same or very similar metabolites. It is designed to rather try to resolve orthologous BGCs across genomes (maybe evoGCF would be a better term). As you use *lsa*BGC, please thus think of the GCFs it produces in this sense.
+> In comparison to other tools for defining GCFs, *lsa*BGC does not directly aim to bin together BGCs based on whether they underlie the synthesis of the same or very similar metabolites. It is designed to try to resolve orthologous BGCs across genomes (maybe evoGCF would be a better term), with a secondary assumption that such BGCs will result in the production of similar secondary metabolites. As you use *lsa*BGC, please thus think of the GCFs it produces in this sense.
 
 ## Contents
 1. [overview of *lsa*BGC-Pan](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/1.-overview-of-lsaBGC%E2%80%90Pan)
