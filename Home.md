@@ -15,6 +15,7 @@ In summary, lsaBGC-Pan is a newer and recommended workflow to the previously ava
 7. [guide to parameter selections during mid-way break](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/7.-guide-to-parameter-selections-during-midway-break)
 8. [explanation of final spreadsheet and visual reports](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/8.-explanation-of-final-spreadsheet-and-visual-reports)
 9. [details on new modules: lsaBGC-Reconcile and lsaBGC-Sociate](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/9.-details-on-new-modules:-lsaBGC%E2%80%90Reconcile-and-lsaBGC%E2%80%90Sociate)
+10. [comparison of OrthoFinder and bofasa orthology inference for *Streptomyces olivaceus*](https://github.com/Kalan-Lab/lsaBGC-Pan/wiki/10.-comparison-of-OrthoFinder-and-bofasa-orthology-inference-for-Streptomyces-olivaceus)
 
 ## Example Commands:
 
@@ -39,9 +40,10 @@ lsaBGC-Pan -g Directory_of_Genomes_in_FASTA/ -o Pan_Results/ -c 10
 ## Usage
 
 ```
-Usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...]] -o OUTPUT_DIRECTORY [-f] [-k] [-rg] [-up] [-omc] [-ohq] [-hqp] [-cs CORE_PROPORTION] [-mcs MAX_CORE_GENES]
-                  [-pic POPULATION_IDENTITY_CUTOFF] [-mpf MANUAL_POPULATIONS_FILE] [-ci CLUSTER_INFLATION] [-cj CLUSTER_JACCARD] [-cr CLUSTER_SYNTENIC_CORRELATION] [-cc CLUSTER_CONTAINMENT] [-nb]
-                  [-zp ZOL_PARAMETERS] [-zhq] [-zl] [-ed EDGE_DISTANCE] [-hqr] [-rash] [-at ALIGNMENT_TIMEOUT] [-py] [-c THREADS]
+Usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...]] [-pg PRECOMPUTED_GECCO_DIRECTORY] -o OUTPUT_DIRECTORY [-f] [-k] [-rg] [-up] [-uo] [-brs BOFASA_ROOTING_SEEDS]
+                  [-omc] [-ohq] [-hqp] [-cs CORE_PROPORTION] [-mcs MAX_CORE_GENES] [-pic POPULATION_IDENTITY_CUTOFF] [-mpf MANUAL_POPULATIONS_FILE] [-ci CLUSTER_INFLATION] [-cj CLUSTER_JACCARD]
+                  [-cr CLUSTER_SYNTENIC_CORRELATION] [-cc CLUSTER_CONTAINMENT] [-x] [-y] [-nb] [-zp ZOL_PARAMETERS] [-zhq] [-zl] [-ed EDGE_DISTANCE] [-hqr] [-rash] [-at ALIGNMENT_TIMEOUT] [-py]
+                  [-c THREADS]
 
        __              ___   _____  _____
       / /  ___ ___ _  / _ ) / ___/ / ___/
@@ -61,18 +63,34 @@ Usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...
 
     * Check out the documentation at: https://github.com/Kalan-Lab/lsaBGC-Pan/wiki
     * Either provide an antiSMASH results directory or a directory with genomes (not both!).
-    * lsaBGC-Pan does not have all the  functionalities of the original lsaBGC suite to make things simpler
+    * lsaBGC-Pan does not have all the functionalities of the original lsaBGC suite to make things simpler
       and more straightforward. In particular, lsaBGC-(Auto)Expansion, which helped with scalability is
-      discluded because its usage generally requires more careful consideration and manual curation. Thus, to
+      excluded because its usage generally requires more careful consideration and manual curation. Thus, to
       make sure your analysis runs in a relatively timely manner, the program is restricted to handling data
       from 4-200 genomes.
           - Consider using tools for dereplication/strain-clustering (such as skDER/CiDDER, dRep, PopPunk,
             or treemmer) to prune down your set of genomes if you have more than 200.
-    * Panaroo should only be used if working with genomes belonging to a single bacterial species. If working
-      with multiple bacterial species or fungal genomes, please use OrthoFinder instead.
+          - Alternatively, the upper limit can be lifted with --ignore-upperbound-limit (-x).
+    * Before the first run, set up the annotation databases used by zol and bofasa with: lsaBGC-Pan setup
+      (see "lsaBGC-Pan setup -h" for options, e.g. --minimal to only download what lsaBGC-Pan needs).
+    * By default, bofasa (https://github.com/raufs/bofasa) is used for orthology inference. It is designed for
+      orthology inference across multiple bacterial species and prioritizes accuracy over speed. It requires its
+      databases (Pfam and ISfinder) to be set up beforehand via "lsaBGC-Pan setup".
+    * Panaroo (--use-panaroo) can be used instead, but should only be used if working with genomes belonging to
+      a single bacterial species. OrthoFinder can also be requested explicitly (--use-orthofinder).
     * Specifying fungal mode makes sure OrthoFinder is being used and that antiSMASH results were provided.
       GECCO is not designed for fungal genomes. In addition, customized processing designed for bacterial
       genomics is not performed and a more direct extraction of hierarchical orthogroups is applied.
+        * Precomputed GECCO results (e.g. from nf-core/funcscan) can be provided with --precomputed-gecco-directory
+          together with the genomes (-g) GECCO was run on. The directory should contain one subdirectory per
+          sample - named exactly as the genome FASTA file (minus extension) - with the GECCO "run" results
+          (*.clusters.tsv and cluster GenBank files) for that genome. lsaBGC-Pan still performs its own gene-calling
+          and recreates BGC GenBank files from it using the GECCO BGC coordinates, types, and domain annotations.
+          Scaffold names and sequences are validated to make sure GECCO results correspond to the genomes provided.
+        * The name of the sample-specific antiSMASH results directory will be used as the sample name, not the
+          name of the full-genome GenBank file within it. So the sample name will be controlled by the antiSMASH
+          argument --output-dir and not --output-basename.
+
     **********************************************************************************************************
     OVERVIEW OF WORKFLOW STEPS:
 
@@ -80,20 +98,21 @@ Usage: lsaBGC-Pan [-h] [-a ANTISMASH_RESULTS_DIRECTORY] [-g GENOMES [GENOMES ...
     ----------------------------------------------------------------------------------------------------------
         - Step 1: Assess inputs provided
         - Step 1a: If genomes are provided, perform gene-calling with p(y)rodigal and annotate BGCs with GECCO
-        - Step 1b: If antiSMASH results are provided, extracted genes from full genome GenBank files. If GECCO
+                   (or use precomputed GECCO results if provided)
+        - Step 1b: If antiSMASH results are provided, extract genes from full genome GenBank files. If GECCO
                    is requested, then it will also be run and overlapping GECCO and antiSMASH BGC regions will
-                   be consolidated by taking
-                   the larger region.
-        - Step 2: Run OrthoFinder/Panaroo for orthology inference.
-        - Step 3: Create species tree/phyogeny from (near-) core ortholog groups.
+                   be consolidated by taking the larger region.
+        - Step 2: Run bofasa (default), Panaroo, or OrthoFinder (fungal mode) for orthology inference.
+        - Step 3: Create species tree/phylogeny from (near-) core ortholog groups.
         - Step 4: Infer populations (will do so at multiple "core AAI" cutoffs) .
-        - Step 5: Run lsaBGC-Cluster.py to determine evolutionary GCFs (by default in testing mode unless
-                  --auto-cluster specified) .
+        - Step 5: Run lsaBGC-Cluster to determine evolutionary GCFs (first in parameter-testing mode to assess
+                  clustering parameters, followed by the final clustering with the specified parameters)
+                  .
 
     BREAK (optional - but recommended - can be skipped by issuing --no-break)
     ----------------------------------------------------------------------------------------------------------
         - Step 6a: Manually examine which parameters make the most sense for evolutionary clustering of GCFs.
-                   Restart the workflow after with parameters for gene cluster clustering adapted.
+                   Afterwards, restart the workflow with the gene cluster clustering parameters adapted.
         - Step 6b: Manually assess how population designations structure along the species tree with different
                    core AAI cutoffs and, if desired, adjust population designations.
 
@@ -116,6 +135,10 @@ Options:
   -g, --genomes GENOMES [GENOMES ...]
                         Paths to genomes or directories with genomes in FASTA format.
                         Will run GECCO for BGC-predictions [Optional].
+  -pg, --precomputed-gecco-directory PRECOMPUTED_GECCO_DIRECTORY
+                        A directory with subdirectories corresponding to precomputed GECCO
+                        results per sample/genome. Requires genomes GECCO was run on to
+                        also be provided via -g/--genomes [Optional].
   -o, --output-directory OUTPUT_DIRECTORY
                         Parent output/workspace directory.
   -f, --fungal          Specify if input are from fungal genomes. Only possible
@@ -126,10 +149,17 @@ Options:
                         features new ones will be generated for the sample (experimental).
   -rg, --run-gecco      If antiSMASH results are provided also run GECCO for
                         annotation of BGCs.
-  -up, --use-panaroo    Use Panaroo instead of OrthoFinder for orthology inference.
-                        Recommended if investigating a single bacterial species.
+  -up, --use-panaroo    Use Panaroo instead of bofasa (the default) for orthology inference.
+                        Recommended only if investigating a single bacterial species.
+  -uo, --use-orthofinder
+                        Use OrthoFinder instead of bofasa (the default) for orthology
+                        inference. Automatically used in fungal mode.
+  -brs, --bofasa-rooting-seeds BOFASA_ROOTING_SEEDS
+                        The maximum number of nodes bofasa tries for rooting (passed to
+                        "bofasa run -rs"); a random sampling is performed. Only applies
+                        when bofasa is used [Default is 1; uses midpoint rooting].
   -omc, --run-coarse-orthofinder
-                        Use coarse clustering for orthogroups in OrthoFinder instead
+                        Use coarse clustering for orthogroups in OrthoFinder (if used) instead
                         of the more resolute hierarchical determined homolog groups.
                         There are some advantages to coarse OGs, including their
                         construction being deterministic.
@@ -157,21 +187,30 @@ Options:
                         Cutoff for Jaccard similarity of homolog groups shared between two
                         BGCs [Default is 50.0].
   -cr, --cluster-syntenic-correlation CLUSTER_SYNTENIC_CORRELATION
-                        The minimal correlation coefficient needed between for considering them
-                        as a pair prior to MCL [Default is 0.4].
+                        The minimal absolute correlation coefficient of gene order (for single-copy
+                        orthogroups shared, at least 3 needed) between two BGCs required for
+                        considering them as a pair prior to MCL [Default is 0.4].
   -cc, --cluster-containment CLUSTER_CONTAINMENT
                         Cutoff for percentage of OGs for a gene cluster near a contig edge
                         to be found within the comparing gene cluster for the pair to be
-                        considered in MCL (a minimum of 3 OGs shared are still required) [Default
+                        considered in MCL (the syntenic correlation cutoff must still be met) [Default
                         is 70.0]
+  -x, --ignore-upperbound-limit
+                        Allow analysis of more than 200 genomes (also passes --ignore-upperbound-limit
+                        to bofasa if it is used). Runtime and memory can grow substantially, consider
+                        dereplicating genomes (e.g. with skDER/CiDDER) first.
+  -y, --yes, --resume   Automatically continue (resume) if the output directory already exists
+                        instead of prompting - checkpoint files will be used to skip completed
+                        steps. Needed for resuming in non-interactive settings (e.g. Docker
+                        or batch jobs), such as after the break following step 5.
   -nb, --no-break       No break after step 5 to assess GCF clustering and population
                         stratification and adapt parameters.
   -zp, --zol-parameters ZOL_PARAMETERS
-                        The parameters to run zol analyses with - please surround by quotes
-                        [Defaut is ""].
+                        The parameters to run zol analyses with - please surround by quotes,
+                        e.g. "-am muscle" (requires zol >= 1.8.0) [Default is ""].
   -zhq, --zol-high-quality-preset
                         Use preset of options for performing high-quality and comprehensive zol
-                        analyses instead of prioritizing speed.
+                        analyses instead of prioritizing speed (runs zol with: -am muscle -s -b).
   -zl, --zol-keep-multi-copy
                         Include all GCF instances in zol analysis, not just the most
                         representative instance from each sample/genome.
@@ -182,17 +221,17 @@ Options:
   -hqr, --high-quality-reconcile
                         Perform high-quality alignment for reconcile analysis.
   -rash, --report-all-sociate-hits
-                        Report all signficant pyseer hits with 'notes' - usually
+                        Report all significant pyseer hits with 'notes' - usually
                         indicate some general issue - should be examined with caution:
                         https://pyseer.readthedocs.io/en/master/usage.html#notes-field.
   -at, --alignment-timeout ALIGNMENT_TIMEOUT
-                        The timeout in seconds for constructing proteins alignments using
+                        The timeout in seconds for constructing protein alignments using
                         MUSCLE during lsaBGC-Reconcile and lsaBGC-Sociate - to prevent long
                         runs due to stragglers/abnormally large orthogroups [Default is
                         1800 (30 minutes)].
   -py, --use-prodigal   Use prodigal instead of pyrodigal (only if genomes are provided - not
                         relevant if antiSMASH results provided).
   -c, --threads THREADS
-                        Total number of threads/processes to use. Recommend inreasing as much
+                        Total number of threads/processes to use. Recommend increasing as much
                         as possible. [Default is 4].
 ```
